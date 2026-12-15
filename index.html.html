@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MaterialLens AI — Product Material & Component Analyzer</title>
+  <title>MaterialLens AI — Product Material &amp; Component Analyzer</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧪</text></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -63,7 +63,7 @@
         <button onclick="toggleApiModal()" class="text-slate-400 hover:text-slate-600 text-xl leading-none">&times;</button>
       </div>
       <p class="text-xs text-slate-600 mb-4 leading-relaxed">
-        Apni Google AI Studio Gemini API key yahan daalein. Key sirf aapke browser ke <strong>localStorage</strong> mein save hogi—GitHub repository mein nahi jayegi.
+        Apni Google AI Studio Gemini API key (<code>AIza...</code>) yahan daalein. Key sirf aapke browser ke <strong>localStorage</strong> mein save hogi—GitHub repository mein nahi jayegi.
       </p>
       <input type="password" id="apiKeyInput" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 mb-4" />
       <div class="flex items-center justify-between gap-2">
@@ -205,7 +205,6 @@
     let currentImageBase64 = null;
     let currentMimeType = "image/jpeg";
 
-    // Initialize API Key status on load
     window.addEventListener("DOMContentLoaded", () => {
       updateApiKeyUI();
       setupDragAndDrop();
@@ -245,7 +244,7 @@
       localStorage.setItem("gemini_api_key", val);
       updateApiKeyUI();
       toggleApiModal();
-      showBanner("API Key saved locally in your browser!", "success");
+      showBanner("API Key browser mein save ho gayi!", "success");
     }
 
     function clearApiKey() {
@@ -253,7 +252,7 @@
       document.getElementById("apiKeyInput").value = "";
       updateApiKeyUI();
       toggleApiModal();
-      showBanner("API Key removed from browser storage.", "info");
+      showBanner("API Key browser storage se hata di gayi.", "info");
     }
 
     function setupDragAndDrop() {
@@ -467,18 +466,18 @@ Return ONLY valid JSON with this exact schema:
 
       renderBOM({
         productName: "Padded Leather Horse Halter (Brass Hardware)",
-        summary: "Double-stitched buffalo/cow harness leather halter with soft calfskin noseband padding and rust-proof solid brass fittings.",
+        summary: "Double-stitched harness leather halter with soft noseband padding and solid brass fittings.",
         overallGrade: "Export / Heavy-Duty",
         materials: [
-          { part: "Crown, Cheek & Chin Straps", material: "Vegetable-Tanned Harness Leather", spec: "3.8–4.2 mm thickness, drum-dyed dark havana", share: "52%" },
-          { part: "Noseband & Crown Padding", material: "Soft Nappa / Calfskin + EVA Foam", spec: "4 mm high-density cushioning, moisture-resistant", share: "18%" },
-          { part: "Buckles, Rings & Throat Snap", material: "Solid Cast Brass", spec: "Lacquer-coated anti-tarnish, heavy load-rated", share: "22%" },
-          { part: "Stitching & Edge Finish", material: "Bonded Nylon Thread (6-Ply)", spec: "7 SPI lockstitch, beeswax-burnished edges", share: "8%" }
+          { part: "Crown, Cheek & Chin Straps", material: "Vegetable-Tanned Harness Leather", spec: "3.8–4.2 mm thickness, drum-dyed finish", share: "52%" },
+          { part: "Noseband & Crown Padding", material: "Soft Leather + EVA Foam", spec: "4 mm cushioning, moisture-resistant", share: "18%" },
+          { part: "Buckles, Rings & Throat Snap", material: "Solid Cast Brass", spec: "Anti-tarnish finish, heavy load-rated", share: "22%" },
+          { part: "Stitching & Edge Finish", material: "Bonded Nylon Thread (6-Ply)", spec: "7 SPI lockstitch, burnished edges", share: "8%" }
         ],
         notes: [
-          "Box-X reinforcement stitching required near cheek rings and buckle billets.",
-          "All leather edges beveled and hand-rubbed to prevent chafing.",
-          "Use solid brass eyelets on crown adjustment holes to prevent stretching."
+          "Box-X reinforcement stitching near cheek rings and buckle billets.",
+          "All leather edges beveled and finished to prevent chafing.",
+          "Use solid brass eyelets on adjustment holes to prevent stretching."
         ]
       });
       showBanner("Sample Demo loaded! Apni image test karne ke liye left side se photo upload karein.", "info");
